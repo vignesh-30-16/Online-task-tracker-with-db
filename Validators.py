@@ -1,4 +1,4 @@
-from flask import request
+from flask import request,jsonify
 from functools import wraps
 import jwt
 
@@ -54,5 +54,39 @@ def jwt_validator(func):
         
         return func(*args,**kwrgs)   
     return wrapper
+
+def tasks_inputs_validations(func):
+    
+    def wrapper(*args,**kwrgs):
+        
+        fields = ['title','description','status','priority','due_date']
+        
+        for field in fields:
+            if field not in args[1]:
+                return {'message':f'{field} is required'}
+        
+     
+        result = func(*args,**kwrgs)
+        return result
+        
+    return wrapper
    
+def update_task_validation(func):
+    
+    def wrapper(*args,**kwrgs):
+        
+        fields = ['status','priority','due_date']
+        
+        if not kwrgs['data']:
+            return {'message':'Update this task you need to send some data'}
+        for field in fields:
+            if  field not in kwrgs['data']:
+                return {'message':f'{field} is required field'}  
+    
+        result = func(*args,**kwrgs)
+        return result
+        
+    return wrapper
+
+
                 

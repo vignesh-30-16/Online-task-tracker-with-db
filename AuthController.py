@@ -1,4 +1,3 @@
-from flask import session
 from config import Db_conn
 import jwt
 import datetime
