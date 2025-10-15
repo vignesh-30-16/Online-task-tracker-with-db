@@ -108,9 +108,7 @@ class TasksDetails:
         else:
                         
             if field not in ['true','false']:
-                return {
-                    "error": "Invalid priority value. Use 'true',  or 'false'."
-                }, 400
+                return {"error": "Invalid priority value. Use 'true',  or 'false'."}, 400
             
             statuus = None
             
