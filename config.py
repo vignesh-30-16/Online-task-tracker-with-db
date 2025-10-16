@@ -1,8 +1,10 @@
 from flask import Flask
 from pymongo import MongoClient
 
+# db connection class
 class Db_conn:
     
+    # DB connection function
     @staticmethod
     def db(table_name):
         try:

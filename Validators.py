@@ -2,7 +2,7 @@ from flask import request,jsonify
 from functools import wraps
 import jwt
 
-
+# login validation 
 def login_validator(func):
     
     def wrapper(*args,**kwrgs):
@@ -18,6 +18,7 @@ def login_validator(func):
         
     return wrapper
 
+# signup validation
 def signUp_validator(func):
     
     @wraps(func)
@@ -31,6 +32,7 @@ def signUp_validator(func):
             return result
     return wrapper
 
+# jwt validation and decode
 def jwt_validator(func):
     
     @wraps(func)
@@ -55,6 +57,7 @@ def jwt_validator(func):
         return func(*args,**kwrgs)   
     return wrapper
 
+# tasks inputs validation
 def tasks_inputs_validations(func):
     
     def wrapper(*args,**kwrgs):
@@ -71,6 +74,7 @@ def tasks_inputs_validations(func):
         
     return wrapper
    
+# update inputs validation
 def update_task_validation(func):
     
     def wrapper(*args,**kwrgs):

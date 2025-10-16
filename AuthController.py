@@ -5,8 +5,10 @@ from Validators import login_validator,signUp_validator
 
 SECREATE_KEY = 'NAVEENKUMAR'
 
+# user details class
 class UserAuthentication:
     
+    # login function
     @login_validator
     def login(self,data):
        
@@ -17,6 +19,7 @@ class UserAuthentication:
                
         return {'message':'Login success','token':self.jwt_hanling(user)},200
     
+    # signUp function
     @signUp_validator
     def signup(self,data):
        
@@ -25,11 +28,13 @@ class UserAuthentication:
         print(list(inserted_one))
         return {'message':'Signup success','token':self.jwt_hanling(inserted_one[0])}
     
+    # Jwt function
     def jwt_hanling(self,data):
         token = jwt.encode({'id':str(data['_id']),'name':data['name'],'email':data['email'],'exp':datetime.datetime.utcnow()+datetime.timedelta(minutes=20)},SECREATE_KEY,algorithm='HS256')
         
         return token
     
+    # used to send the table name
     @property
     def users(self):
         return Db_conn.db('users')    

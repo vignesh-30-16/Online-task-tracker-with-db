@@ -3,8 +3,10 @@ from bson import ObjectId
 from bson.errors import InvalidId
 from config import Db_conn
 
+# user function class
 class UserController:
    
+#    update user function
     def update_user(self):
         data = request.json
         user_id = request.user['id']
@@ -29,6 +31,7 @@ class UserController:
         else:
             return {"Error": "No data to update"}, 400
 
+    # used to send the table name
     @property
     def users(self):
         return Db_conn.db('users')
